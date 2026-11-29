@@ -394,7 +394,7 @@ requires-dist = [
     { name = "fromscratch-pebble", specifier = ">=0.4.1" },
     { name = "fromscratch-pynet", specifier = ">=0.2.0" },
     { name = "fromscratch-pyweb", specifier = ">=0.4.0" },
-    { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.100" },
+    { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.170" },
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.5" },
     { name = "pip-audit", marker = "extra == 'dev'", specifier = ">=2.10.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.1" },
