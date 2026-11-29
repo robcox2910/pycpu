@@ -384,7 +384,10 @@ original spec's section 9 table, with where each item stands.
 | Both engines pass lockstep equivalence | Done | `tests/test_lockstep.py` |
 | Conformance against the Pebble VM passes | Done | `tests/test_conformance.py` |
 | Every layer has concept docs | Done | Every page under `docs/concepts/`, checked by `tests/test_docs.py`; the closing page [You Built a Computer](../../you-built-a-computer.md) |
-| PyStack launches it and `import "cpu"` works | In progress: Plan 7 Task 4, PyStack PR | Not done until that PR merges; no `pycpu` plugin in `pystack/src/pystack/plugins/` yet |
+| PyStack launches it and `import "cpu"` works | Done | pystack PR #50 (`tests/test_cpu_plugin.py`), PyStack v0.6.0 |
+
+Plan 7 shipped: `v0.1.0` was released on 2026-11-29 and the docs are live on GitHub Pages
+(<https://robcox2910.github.io/pycpu/>).
 
 ## Rule #1: docs ship with the code
 

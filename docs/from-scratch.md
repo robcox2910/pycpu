@@ -120,10 +120,12 @@ and anything else gets a friendly "not supported yet" message. The fourth climb
 finishes the Cockpit: one screen with the Pebble program on the left and a magnifying
 glass on the right, one Step button that moves by a Pebble line, an instruction, a part
 or a gate, and a pause that drops you into the gates at any moment.
-`uv run pycpu` opens it on guided walks, and
+`uv run pycpu` (or `uvx --from fromscratch-pycpu pycpu` with no clone) opens it on
+guided walks, and
 [A Tour of the Cockpit](concepts/a-tour-of-the-cockpit.md) follows one Pebble line down
-to a single gate. One climb is left: fitting PyCPU into PyStack, the project that joins
-the whole series together.
+to a single gate. The last climb fitted PyCPU into
+[PyStack](https://robcox2910.github.io/pystack/), the project that joins the whole
+series together: in PyStack, `import "cpu"` runs a Pebble program on PyCPU.
 
 Ready? Go back to the [home page](index.md) to see the whole ladder again, or start
 climbing with [Bits and Binary](concepts/bits-and-binary.md).

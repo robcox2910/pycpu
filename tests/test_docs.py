@@ -29,6 +29,7 @@ OUTPUT_MARKER = "# Output:"
 # Each page, mapped to words it must contain. Later tasks add a line per page.
 KEY_IDEAS: dict[str, list[str]] = {
     "index.md": ["nand", "pebble", "cockpit"],
+    "property-testing.md": ["property", "shrinking", "lockstep", "hypothesis"],
     "from-scratch.md": ["petzold", "nand", "faking", "pebble"],
     "build-it-yourself.md": ["model kit", "nand", "ripple", "cockpit"],
     "you-built-a-computer.md": ["nand", "layer", "same program", "gates"],

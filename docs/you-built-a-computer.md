@@ -111,6 +111,15 @@ way down to one gate.
 
 You can go back over the path in [Build It Yourself](build-it-yourself.md), or open
 the [Cockpit](concepts/the-cockpit.md) with `uv run pycpu` (or
-`uvx --from fromscratch-pycpu pycpu` with no clone) and take the guided walks again, now that you know what every part is. And there is more to come:
-PyStack, the project that joins the whole series together, is getting an
-`import "cpu"` so that a Pebble program can run on PyCPU. It is coming to PyStack.
+`uvx --from fromscratch-pycpu pycpu` with no clone) and take the guided walks again,
+now that you know what every part is.
+
+And the computer you built has moved in with the rest of the series.
+[PyStack](https://robcox2910.github.io/pystack/), the project that joins everything
+together, has PyCPU inside it (PyStack v0.6.0). In PyStack, `import "cpu"` gives a
+Pebble program two functions: `cpu_run(source)` runs a Pebble program on PyCPU and
+returns what it printed, and `cpu_steps(source)` tells you how many machine
+instructions it took. The PyStack shell's `cockpit` command opens the Cockpit. Try it:
+`import "cpu"` and then `print(cpu_run("print(6 * 7)"))` prints `42` (and then a blank
+line, because the inner `print`'s newline comes back too). A Pebble program, running on
+a computer made of NAND gates, inside a platform you built yourself.
