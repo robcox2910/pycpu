@@ -2,6 +2,7 @@
 
 import json
 import re
+import socket
 import time
 from collections.abc import Coroutine
 from dataclasses import replace
@@ -672,6 +673,30 @@ def test_serve_prints_the_banner_and_shuts_the_server_down(
     out = capsys.readouterr().out
     assert "Building the computer" in out
     assert "The Cockpit is open at http://127.0.0.1:" in out
+
+
+def test_main_says_so_kindly_when_the_port_is_busy(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A busy port gives one friendly line on stderr and exit status 1, with no traceback."""
+    with socket.socket() as taken:
+        taken.bind((HOST, 0))
+        taken.listen()
+        busy = taken.getsockname()[1]
+        monkeypatch.setattr(entry, "PORT", busy)
+        monkeypatch.setattr(entry, "ADDRESS_BITS", SMALL)
+        monkeypatch.setattr(entry, "START_EXAMPLE", None)
+        with pytest.raises(SystemExit) as stopped:
+            entry.main()
+    assert stopped.value.code == 1
+    seen = capsys.readouterr()
+    assert seen.err == (
+        f"The Cockpit couldn't open: port {busy} is already in use. "
+        "Is a Cockpit already running? Close it (Ctrl+C in its window) "
+        f"or open http://{HOST}:{busy} to use it.\n"
+    )
+    assert "Traceback" not in seen.err
+    assert "The Cockpit is open" not in seen.out
 
 
 FULL_SIZE_TOUR_GATES = [610636, 610637]

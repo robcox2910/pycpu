@@ -436,6 +436,9 @@ walks. The address
 from NAND gates...` and takes about 3 seconds (on the computer this page was written on)
 before the address appears.
 
+If it says `The Cockpit couldn't open: port 8765 is already in use`, a Cockpit is probably
+already running. Close it with Ctrl+C in its window, or just open the address it names.
+
 ## How It Works
 
 The Cockpit is split into a session, a picture and an app, all in `src/pycpu/cockpit/`:
