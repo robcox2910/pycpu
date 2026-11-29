@@ -133,8 +133,9 @@ wrong, for example by dividing by zero, PyCPU stops and names the Pebble line to
 Load a Pebble program on the Cockpit and it shows the line that is running, next to the
 machine code.
 
-One last climb is left: putting PyCPU into **PyStack**, the series'
-project that joins all the others together, so other projects can use it.
+The last climb is done: PyCPU lives inside
+[**PyStack**](https://robcox2910.github.io/pystack/), the series' project that joins all
+the others together. There, `import "cpu"` lets a Pebble program run on PyCPU.
 
 ## By the End of the Climb
 

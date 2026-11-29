@@ -41,6 +41,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Property Testing: property-testing.md
   - From Scratch: from-scratch.md
   - Build It Yourself: build-it-yourself.md
   - You Built a Computer: you-built-a-computer.md
