@@ -233,11 +233,11 @@ carry. The gate engine, built from real gates, says `carry=1`; the fast
 engine says `carry=0`. The gate camera is right, so the bug is in the fast
 engine's `SHR` line.
 
-The example tests didn't notice. When this was tried, the program-writing
-property did not notice either in its run: a random program only sees the bug
-if it shifts a word that has a 1 in its lowest bit. The property that starts
-from *any state*, with registers full of random words, found it straight away.
-That is the point of having more than one kind of strategy.
+When this was tried, the program-writing property did not notice the bug in
+its run: a random program only sees it if it shifts a word that has a 1 in its
+lowest bit. The property that starts from *any state*, with registers full of
+random words, did find it, but it took about three minutes, because every example
+(and every shrinking attempt) runs the slow gate engine. That is the point of having more than one kind of strategy.
 
 Put the line back to `a >> 1, a & 1` (`git checkout src/pycpu/fast.py` does it)
 and run the tests again. They pass.
@@ -250,7 +250,7 @@ and run the tests again. They pass.
 
 ## Run It Yourself
 
-Run just the lockstep tests, which took about 17 seconds on the laptop this was
+Run just the lockstep tests, which took about 20 seconds on the laptop this was
 written on (200 examples each, the same every time):
 
 ```bash
