@@ -9,6 +9,7 @@ computer takes a few seconds, so it says so first.
 
 import sys
 
+from pynet.errors import NetConnectionError
 from pynet.loop import run
 from pyweb.aserver import AsyncServer
 
@@ -43,11 +44,24 @@ def banner(server: AsyncServer) -> str:
     return f"The Cockpit is open at http://{HOST}:{server.port}\nPress Ctrl+C to close it.\n"
 
 
+def busy_message(port: int) -> str:
+    """Return the friendly line shown when the Cockpit's port is already taken."""
+    return (
+        f"The Cockpit couldn't open: port {port} is already in use. "
+        "Is a Cockpit already running? Close it (Ctrl+C in its window) "
+        f"or open http://{HOST}:{port} to use it.\n"
+    )
+
+
 async def serve() -> None:
     """Serve the Cockpit until the user presses Ctrl+C."""
     sys.stdout.write("Building the computer from NAND gates...\n")
     sys.stdout.flush()
-    server = await open_cockpit(PORT, ADDRESS_BITS, START_EXAMPLE)
+    try:
+        server = await open_cockpit(PORT, ADDRESS_BITS, START_EXAMPLE)
+    except NetConnectionError:
+        sys.stderr.write(busy_message(PORT))
+        raise SystemExit(1) from None
     sys.stdout.write(banner(server))
     sys.stdout.flush()
     try:
