@@ -641,3 +641,13 @@ try, with the PyCPU pages that show how it does them:
 
 Or install PyCPU and watch its machine run in the Cockpit:
 `uvx --from fromscratch-pycpu pycpu`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyCPU docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyStack](https://robcox2910.github.io/pystack/tutorial/): you'll build a tiny stack where plugins add functions to a little language and each saves its data in its own folder.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
