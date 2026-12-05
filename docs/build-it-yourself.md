@@ -135,8 +135,8 @@ of.
 
 ## What's Next
 
-Open the Cockpit with `uv run pycpu` (or `uvx --from fromscratch-pycpu pycpu` with no
-clone) and watch the machine you built run. Start
-with [A Tour of the Cockpit](concepts/a-tour-of-the-cockpit.md), then try the
-[guided walks](concepts/guided-walks.md). To see the code that built any part, read
-[The Code Behind a Part](concepts/the-code-behind-a-part.md).
+You have built it; now watch it. Read [The Cockpit](concepts/the-cockpit.md) to meet
+the screen where the machine you built runs, then open it with `uv run pycpu` (or
+`uvx --from fromscratch-pycpu pycpu` with no clone). The pages after it explain each of
+its buttons, and the last one, [A Tour of the Cockpit](concepts/a-tour-of-the-cockpit.md),
+follows one Pebble line all the way down to a single NAND gate.

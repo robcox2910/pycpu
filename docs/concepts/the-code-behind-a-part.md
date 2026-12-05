@@ -133,10 +133,7 @@ Python you can read.
 
 ## What's Next
 
-Zoom to a part in the Cockpit and read its code beside its wires. For the story of how
-a circuit gets watched while it runs, continue with
-[The Magnifying Glass](the-magnifying-glass.md).
-
-That is the last concept page. To look back over the whole climb, return to the
-[home page](../index.md), or see every layer in one table on
-[You Built a Computer](../you-built-a-computer.md).
+Zoom to a part in the Cockpit and read its code beside its wires. You have now met
+every button and panel on the Cockpit. The last concept page puts them all together:
+[A Tour of the Cockpit](a-tour-of-the-cockpit.md) follows one Pebble line all the way
+down to a single NAND gate, and back up again.

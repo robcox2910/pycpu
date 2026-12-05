@@ -200,6 +200,6 @@ your phone ask over and over.
 ## What's Next
 
 You can now step the machine a gate, an instruction or a Pebble line at a time, or let
-it play while you watch, and pause it to look inside. The last page puts all of those
-buttons together: [A Tour of the Cockpit](a-tour-of-the-cockpit.md) follows one Pebble
-line all the way down to a single NAND gate, and back up again.
+it play while you watch, and pause it to look inside. But how big is one press of Step? That depends on how
+closely you are looking. [The Magnifying Glass](the-magnifying-glass.md) explains the four
+depths, from a whole Pebble line down to a single gate, and what Step does at each.
