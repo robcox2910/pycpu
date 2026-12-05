@@ -166,5 +166,10 @@ one Pebble line to one gate. The climb has reached the top.
 Head to [Why Build a Computer From Nothing?](from-scratch.md) to see the promises this
 project makes, and how it fits with the rest of the series.
 
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny 16-bit CPU, with
+registers, a fetch, decode and execute loop and a small assembler, in about
+115 lines of plain Python.
+
 When you have climbed it all, [You Built a Computer](you-built-a-computer.md) shows every
 layer of the tower in one table.
