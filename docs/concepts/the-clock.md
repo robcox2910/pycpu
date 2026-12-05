@@ -160,7 +160,7 @@ down, settles, then `clk` up, settles, `clk` down, settles.
 
 ## Why Does This Matter?
 
-Every processor you have used has a clock, and its speed is quoted in
+The processor in a laptop or phone has a clock, and its speed is quoted in
 gigahertz: billions of beats a second. The clock is what lets millions of
 parts agree on "now". Without it, the signals running through a chip arrive at
 slightly different times, and the machine would act on half-changed numbers.

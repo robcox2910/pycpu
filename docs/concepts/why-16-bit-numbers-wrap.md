@@ -131,8 +131,9 @@ Real programs fall off this edge. In 2014 the "Gangnam Style" music video was wa
 more than 2,147,483,647 times, the biggest number a 32-bit counter can hold, and YouTube
 had to switch its view counter to 64 bits before it wrapped round to a negative number.
 In the arcade game Pac-Man, the level number is kept in 8 bits, and on level 256 the
-game draws garbage over half the screen. Languages such as C and Java wrap whole
-numbers exactly the way PyCPU does; Python and Pebble's VM switch to bigger numbers
+game draws garbage over half the screen. Languages such as Java wrap whole numbers
+exactly the way PyCPU does (C does too, for its unsigned numbers, the ones that are
+never negative); Python and Pebble's VM switch to bigger numbers
 automatically, which is friendlier but slower. Knowing which kind of machine you are on
 is part of being a programmer.
 

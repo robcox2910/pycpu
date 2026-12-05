@@ -161,10 +161,31 @@ That screen is built. `uv run pycpu` opens it on guided walks, and
 [A Tour of the Cockpit](concepts/a-tour-of-the-cockpit.md) shows the whole journey, from
 one Pebble line to one gate. The climb has reached the top.
 
+## Get It Running
+
+You need Python 3.14 or newer. Install PyCPU from PyPI, the shop where Python projects
+are shared, by typing this into a terminal:
+
+```bash
+pip install fromscratch-pycpu
+```
+
+Then type `pycpu` to open the Cockpit. It prints an address, `http://127.0.0.1:8765`,
+that you open in your web browser. Press Ctrl+C in the terminal to close it again.
+
+If you would rather work on a copy of the code, the project uses a tool called
+[uv](https://docs.astral.sh/uv/getting-started/installation/) to run it. With uv
+installed, `uv run pycpu` inside the project folder does the same job, and
+`uvx --from fromscratch-pycpu pycpu` opens the Cockpit without a copy at all.
+
 ## Start Here
 
-Head to [Why Build a Computer From Nothing?](from-scratch.md) to see the promises this
-project makes, and how it fits with the rest of the series.
+The climb starts on the first rung: [Bits and Binary](concepts/bits-and-binary.md),
+counting with only on and off. Read the pages in the order of the menu, and each one
+builds on the one before.
+
+To see the promises this project makes, and how it fits with the rest of the series,
+read [Why Build a Computer From Nothing?](from-scratch.md).
 
 Want to build one yourself first? The
 [step-by-step tutorial](tutorial.md) has you write a tiny 16-bit CPU, with

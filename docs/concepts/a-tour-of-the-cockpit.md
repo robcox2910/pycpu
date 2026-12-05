@@ -225,7 +225,7 @@ adder doing a subtraction by adding, and one NAND gate turning a 0 and a 1 into 
 Nothing in between was skipped and nothing was faked, so there is no layer left where
 magic could be hiding.
 
-Real computers work the same way, only with billions of gates and far faster. When a
+Real computers work the same way, only with far more gates and far faster. When a
 debugger shows you a variable changing, a processor somewhere has just done what you
 saw here: fetched an instruction, sent two numbers into its adder, and let the gates
 settle. Chip designers really do follow single signals through their designs like this,

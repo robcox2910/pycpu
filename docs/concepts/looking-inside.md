@@ -7,8 +7,8 @@ to its streets. Tap a street and you see its houses. Tap a house and you see
 the rooms. Nothing on the screen was drawn to look pretty: it is the real
 place, shown at a different size each time you zoom.
 
-We want to do the same with a circuit. A computer is millions of NAND gates,
-far too many to look at in one go. But the gates are built in groups: a few
+We want to do the same with a circuit. Our finished computer is more than 600,000
+NAND gates, far too many to look at in one go. But the gates are built in groups: a few
 gates make an XOR, some XORs make an adder, some adders make a calculator. If
 we **label each group with a name**, we can start with the biggest groups and
 **zoom** into any of them, all the way down to single gates.

@@ -189,7 +189,7 @@ looks interesting and drop straight into the gates.
 Real tools do the same. A debugger's **continue** and **break** buttons are play and
 pause: the program runs at full speed, and only when it stops can you inspect every
 variable. Live football scores, chat apps and stock tickers push news to your screen
-the moment it happens, often with exactly these server-sent events, instead of making
+the moment it happens, with server-sent events or a close cousin, instead of making
 your phone ask over and over.
 
 ## What's Next
