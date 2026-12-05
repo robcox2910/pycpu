@@ -25,7 +25,7 @@ assembled by your assembler gives exactly the same numbers as PyCPU's.
 
 Make a new file called `tiny_cpu.py` and build it up as you go.
 
-## Step 1: Instructions are numbers
+## Step 1: Instructions Are Numbers
 
 Memory only holds numbers, so an instruction has to be a number too.
 Every instruction is one 16-bit word: a whole number from 0 to 65535.
@@ -103,7 +103,7 @@ PyCPU's [instruction set](reference/instruction-set.md) gives for
 7 and 7 in the middle are just the bits of the immediate seen through the
 `ra`, `rb` and `fn` boxes, and `addi` never looks at them.
 
-## Step 2: The machine's parts
+## Step 2: The Machine's Parts
 
 Now the machine itself. It has eight registers, a program counter called
 `pc` that holds the address of the next instruction, and a memory, which
@@ -164,7 +164,7 @@ print(machine.set_zero(0 - 1), machine.zero)
 0 - 1 wraps round to 65535, the biggest number a word can hold. The demo
 at the end uses this to reach the output port.
 
-## Step 3: Fetch, decode, execute
+## Step 3: Fetch, Decode, Execute
 
 Every CPU, PyCPU's included, repeats the same three jobs over and over:
 
@@ -262,7 +262,7 @@ lights up, the branch doesn't hop, and the machine falls through to
 `halt`. So a loop is nothing more than an instruction that moves `pc`
 backwards.
 
-## Step 4: An assembler
+## Step 4: An Assembler
 
 Writing `0x83FE` by hand is no fun, and if you add a line, every hop
 that crosses it changes. An assembler lets you write instructions as words and
@@ -347,7 +347,7 @@ Those are the four numbers you typed by hand in Step 3, and the
 assembler worked out the hop of -2 itself. `sub` is the same opcode as
 `add` with `fn` set to 1, which is the 1 at the end of `0x0651`.
 
-## Step 5: Run until it stops
+## Step 5: Run Until It Stops
 
 The last piece is a loop that keeps stepping until the program halts.
 A program with a mistake in it could loop forever, so `run` also gives
@@ -407,7 +407,7 @@ print("halted:", stuck.halted, "after", stuck.steps, "steps")
 halted: False after 50 steps
 ```
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom. The demo counts
 down from 5 and prints each digit through the output port. To print a
@@ -598,7 +598,7 @@ one (once `r1` reaches 0 the `br` hops straight to `done`, so there's no
 the same text into the same eleven words, and its machine prints the
 same `54321!`.
 
-## Make it better
+## Make It Better
 
 Your CPU works, but PyCPU goes a lot further. Here are some things to
 try, with the PyCPU pages that show how it does them:
