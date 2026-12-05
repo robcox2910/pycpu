@@ -1,3 +1,8 @@
+---
+title: "From Pebble to Machine Code: translating the recipe"
+description: "How a Pebble program is compiled into simple steps and then translated into PyCPU machine code."
+---
+
 # From Pebble to Machine Code
 
 ## Translating a Recipe, Card by Card
@@ -171,7 +176,7 @@ program along a short line of workers, like a recipe passing along a counter:
   machine code           122 words, and the Pebble line of every word
 ```
 
-### Pebble thinks in stacks
+### Pebble Thinks in Stacks
 
 Pebble's bytecode is written for a **stack machine**: every step takes what it needs off
 the top of a stack and puts its answer back on top. To work out `apples * 7`, it puts
@@ -212,7 +217,7 @@ multiply, divide and print routines are the ones from
 [Multiply and Divide](multiply-and-divide.md) and [Printing a Number](printing-a-number.md),
 coming up in this section.
 
-### Text is a list of letters in memory
+### Text Is a List of Letters in Memory
 
 `print("hello")` cannot push five letters into one register. Instead the translator puts
 the text after the program, one character code per word, with a 0 at the end, and gives
@@ -221,7 +226,7 @@ it a label such as `__str_0`. The bytecode step `LOAD_CONST "hello"` becomes
 `PRINT` hands that address to `__print_text`, which posts the letters one by one. Text
 can only be printed for now; that is why `let name = "Ada"` was refused above.
 
-### The pencil notes: a source map
+### The Pencil Notes: A Source Map
 
 While it writes, the code generator tags every line of assembly with the Pebble line it
 came from. The assembler already remembers which assembly line made each word, so
@@ -231,14 +236,14 @@ so their entry is `None`. This list is called a **source map**, and it is how, l
 the machine can tell you "it went wrong on line 3 of your Pebble program" rather than
 only "it went wrong at some address".
 
-### Pebble does some sums before we see them
+### Pebble Does Some Sums Before We See Them
 
 Pebble's compiler is clever. If you write `print(1 + 2 * 3)`, it works out the answer
 while compiling, and the bytecode is just `LOAD_CONST 7` and `PRINT`. Sums made only
 of numbers you wrote down never reach the CPU at all. That is why the Try It keeps 6 in
 a variable called `apples`: it makes the CPU do the multiplying itself.
 
-### The checker comes first
+### The Checker Comes First
 
 Before any cards are written, `check_program` in `subset.py` looks at every bytecode
 step, the way a customs officer checks every suitcase. It plays the program through

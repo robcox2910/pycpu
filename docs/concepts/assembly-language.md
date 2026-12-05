@@ -1,3 +1,8 @@
+---
+title: "Assembly Language: readable words for numbers"
+description: "How the assembler turns short readable words such as add and store into the machine code numbers the CPU obeys."
+---
+
 # Assembly Language
 
 ## A Recipe, and a Helper Who Translates It

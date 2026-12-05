@@ -1,3 +1,8 @@
+---
+title: "The Cockpit: every dial in view"
+description: "The Cockpit, the page where you run a program, pause it and look at every register, memory word and gate."
+---
+
 # The Cockpit
 
 ## A Cockpit With Every Dial in View
@@ -25,7 +30,7 @@ One line of Pebble is many machine instructions. Step one instruction at a time 
 can watch the Pebble line's mark sit still for a while, then jump, and the Cockpit lets
 you count the instructions in between.
 
-### One screen: your program and a magnifying glass
+### One Screen: Your Program and a Magnifying Glass
 
 The page always fits one screen, so whatever a button changes is in view: at the size
 of a laptop screen (1280 by 720 dots) the page itself never scrolls. A pane with more
@@ -643,7 +648,7 @@ each gate's three wires from the gate engine's simulator. The Cockpit does no lo
 its own: it only asks the gate engine what is on each wire and what is in each
 register, and shows you.
 
-### A guided tour: from an instruction down to a gate
+### A Guided Tour: From an Instruction Down to a Gate
 
 This is the Try It, done with the buttons. The RAM is built before the CPU, so on the
 full-size Cockpit, with its much bigger RAM, the same two gates have bigger numbers than
@@ -694,7 +699,7 @@ show:
    `3`, and What just happened says "The ALU added 48 and 3. The answer, 51, went into
    r3." Press **Run** with 100 and the program pane's output says `321`.
 
-### A second tour: one Pebble line, many instructions
+### A Second Tour: One Pebble Line, Many Instructions
 
 1. Open the example list and choose **Write your own...**. The Expert drawer opens on a
    box that starts with a Pebble countdown from 3 (if you have changed it, type it back:
@@ -718,7 +723,7 @@ show:
    It prints `5` and `10`, then `n - 1` reaches 0 and the pane says
    "Division by zero at line 3", with line 3 marked as the one to blame.
 
-### The levels, in plain words
+### The Levels, in Plain Words
 
 At the gates depth, the glass shows a one-line explanation and a pointer to the
 matching concept page for every part you visit. These are the main ones.

@@ -1,3 +1,8 @@
+---
+title: "Negative Numbers: the mileage counter"
+description: "How a computer stores negative numbers with two's complement, the trick that lets the same adder subtract."
+---
+
 # Negative Numbers
 
 ## The Mileage Counter That Rolls Backwards

@@ -1,3 +1,8 @@
+---
+title: "Looking Inside a Circuit: zooming in"
+description: "How PyCPU lets you zoom into any part, down to the real gates and the real values on their wires."
+---
+
 # Looking Inside a Circuit
 
 ## A Map You Can Zoom

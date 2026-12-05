@@ -1,3 +1,8 @@
+---
+title: "How Big Is Our Memory?"
+description: "Why PyCPU's RAM is the size it is: how many gates it takes and how long the simulation needs to run them."
+---
+
 # How Big Is Our Memory?
 
 ## Lockers and a Stopwatch

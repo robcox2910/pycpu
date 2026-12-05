@@ -1,3 +1,8 @@
+---
+title: "Switches and NAND: the one brick"
+description: "The NAND gate, the single part PyCPU builds everything from: its one rule, and why it is enough."
+---
+
 # Switches and NAND
 
 ## The Lamp With Two Switches

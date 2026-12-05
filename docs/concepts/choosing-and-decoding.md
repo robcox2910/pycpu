@@ -1,3 +1,8 @@
+---
+title: "Choosing and Decoding: levers and labels"
+description: "How a multiplexer chooses between inputs and a decoder picks one line out of many, both built from gates."
+---
+
 # Choosing and Decoding
 
 ## Railway Points and a Hotel Panel

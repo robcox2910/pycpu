@@ -1,3 +1,8 @@
+---
+title: "Property testing PyCPU"
+description: "How PyCPU checks with Hypothesis that its gate engine and its fast engine always agree, like two cameras filming one juggler."
+---
+
 # Property Testing (Two Cameras, One Juggler)
 
 ## Two Cameras
@@ -129,7 +134,7 @@ translator against the Pebble VM (`tests/test_conformance.py`). Two cameras
 catch a lying camera. They can't catch both cameras being fooled by the same
 mistake.
 
-### Random programs
+### Random Programs
 
 A random state is mostly random memory. Real programs are more tidy, so there
 is a second property that writes programs, in assembly, from real

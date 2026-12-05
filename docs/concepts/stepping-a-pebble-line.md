@@ -1,3 +1,8 @@
+---
+title: "Stepping a Pebble Line"
+description: "How the Cockpit steps a whole Pebble line at a time, and what happens to the machine underneath."
+---
+
 # Stepping a Pebble Line
 
 ## Reading Aloud With a Bookmark
@@ -160,7 +165,7 @@ program, so it halts with `6` printed.
 
 ## How It Works
 
-### A line is many instructions
+### A Line Is Many Instructions
 
 One Pebble line becomes many machine instructions, and the Try It shows it: 14, 13,
 174, 10. Over the 15 test programs that folder held then (`tests/pebble_programs/`), run to the end on the
@@ -175,7 +180,7 @@ does what the reader with a bookmark does: it reads at normal speed, on the **fa
 engine**, and only puts the bookmark down, into the **gate engine**, at the next line.
 Then every dial, wire and gate in the Cockpit is real again, ready to zoom into.
 
-### The steps
+### The Steps
 
 The code is `Cockpit.step_line` in `src/pycpu/cockpit/session.py`.
 
@@ -214,7 +219,7 @@ counts only what the fast engine ran, so that finished `add` is not part of N. W
 happens inside the loop, the step always ends with `pause`, so the Cockpit is never left
 running on the fast engine.
 
-### Which word counts as "a line"
+### Which Word Counts as "A Line"
 
 The translator keeps two notes for every word of machine code: the Pebble line it came
 from (the **source map**, `TranslatedProgram.line_at`) and the frame `r7` points at just
@@ -238,7 +243,7 @@ line. That is why the first press after a load lands on line 2 and not on line 1
 and why a step over begun in `double`'s prologue (which the translator files under line
 2) runs `double` to the end and stops back on line 5, in main.
 
-### Step over and the frame pointer
+### Step Over and the Frame Pointer
 
 Every function call makes a new frame lower down the stack (the stack grows down, from
 [The Stack](the-stack.md)), so a callee's `r7` is always *smaller* than its caller's.
@@ -262,7 +267,7 @@ smaller, step over runs on, through every deeper call, until it is back in the c
 frame. And because the first words of each new `f` (its prologue) have no ready frame,
 it can never stop half-way through making one.
 
-### A line that never ends
+### A Line That Never Ends
 
 `while true { }` written on one line never reaches another line. If a step simply waited
 for the next line, the request would never be answered and the page would hang. So a

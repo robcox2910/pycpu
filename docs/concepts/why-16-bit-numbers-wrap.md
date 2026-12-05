@@ -1,3 +1,8 @@
+---
+title: "Why 16-Bit Numbers Wrap"
+description: "Why numbers on PyCPU wrap round when they get too big for 16 bits, like a mileage counter rolling over."
+---
+
 # Why 16-Bit Numbers Wrap
 
 ## The Mileage Counter Again

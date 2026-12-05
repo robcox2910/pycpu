@@ -1,3 +1,8 @@
+---
+title: "Simulating a Circuit: falling dominoes"
+description: "How PyCPU uses Python to pretend to be electricity, working out each wire's value as changes ripple through the gates."
+---
+
 # Simulating a Circuit
 
 ## The Dominoes

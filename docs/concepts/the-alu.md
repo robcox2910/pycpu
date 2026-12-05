@@ -1,3 +1,8 @@
+---
+title: "The ALU: one gadget, many jobs"
+description: "How the arithmetic logic unit, built from gates, does sums and logic on two numbers, chosen by a dial of wires, and lights flags about the result."
+---
+
 # The ALU
 
 ## A Kitchen Multi-Tool With a Dial

@@ -1,3 +1,8 @@
+---
+title: "The Control Unit: the signal box"
+description: "How the control unit turns each instruction into the right signals for the ALU, registers and memory."
+---
+
 # The Control Unit
 
 ## A Railway Signal Box

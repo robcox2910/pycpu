@@ -1,3 +1,8 @@
+---
+title: "A Tour of the Cockpit: one line all the way down"
+description: "A guided journey that follows one Pebble line down through machine code and the CPU to a single NAND gate."
+---
+
 # A Tour of the Cockpit
 
 ## Following One Letter Through the Post

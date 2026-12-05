@@ -1,6 +1,8 @@
 # PyCPU
 
-An educational computer, built from nothing but NAND gates, in Python.
+Build your own computer, from nothing but NAND gates, in Python.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 Have you ever wondered what a computer *actually is*, underneath the apps and the
 screen? PyCPU is a project that answers that question by building one, from the
@@ -16,11 +18,11 @@ instruction sheet: the order to write the parts, from one NAND gate up to a comp
 runs a Pebble program, with a picture to check each step. Then you open the **Cockpit** to
 check and watch what you built.
 
-Part of the "from scratch in Python" series. Each layer is made only from the one
+Each layer is made only from the one
 below it, so nothing is hidden, and nothing is faked: when a page shows you a circuit,
 that is the real circuit, doing the real work.
 
-## The ladder
+## The Ladder
 
 Each rung is built only from the rung beneath it. An ALU is the part that does the
 sums, RAM is the computer's big notebook, the CPU is the processor that follows instructions,
@@ -91,7 +93,7 @@ sim.settle()
 print(sim.get_bus(total))  # 5555, worked out by 240 NAND gates
 ```
 
-## Quick start
+## Quick Start
 
 You need Python 3.14 and [uv](https://docs.astral.sh/uv/).
 
@@ -155,13 +157,13 @@ Every idea gets its own page, with an everyday analogy:
 | The code behind a part | [the-code-behind-a-part.md](docs/concepts/the-code-behind-a-part.md) | A toy's instruction booklet, open at the right page |
 | Guided walks | [guided-walks.md](docs/concepts/guided-walks.md) | A museum audio guide |
 
-## Read the docs
+## Read the Docs
 
 Start with [`docs/index.md`](docs/index.md) ("What Is a Computer, Really?"), then
 [`docs/from-scratch.md`](docs/from-scratch.md) ("Why Build a Computer From Nothing?").
 The docs are the heart of the project; the code exists to back them up.
 
-## Developing alongside a sibling
+## Developing Alongside a Sibling
 
 PyCPU uses PyWeb, Pebble and PyNet from PyPI (`fromscratch-pyweb`,
 `fromscratch-pebble` and `fromscratch-pynet`). To work on a sibling

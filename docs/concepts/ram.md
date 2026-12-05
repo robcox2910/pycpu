@@ -1,3 +1,8 @@
+---
+title: "RAM: a wall of numbered lockers"
+description: "How PyCPU's RAM holds 4,096 sixteen-bit words, every bit made of real NAND gates, and how an address finds one locker."
+---
+
 # RAM
 
 ## A Wall of Lockers

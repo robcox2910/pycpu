@@ -1,3 +1,8 @@
+---
+title: "What Happens When Things Go Wrong: the referee's whistle"
+description: "How PyCPU stops a program that goes wrong, such as dividing by zero, and names the Pebble line to blame."
+---
+
 # What Happens When Things Go Wrong
 
 ## The Referee's Whistle

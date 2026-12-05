@@ -1,3 +1,8 @@
+---
+title: "Why build a computer from nothing?"
+description: "Why PyCPU builds a whole computer from a single NAND gate, the promises it makes, and how it fits with the rest of the series."
+---
+
 # Why Build a Computer From Nothing?
 
 ## Making Bread From Wheat

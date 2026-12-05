@@ -1,3 +1,8 @@
+---
+title: "Two Engines: fast and slow motion"
+description: "Why PyCPU has a fast engine as well as the gate engine, and how the tests check they always agree."
+---
+
 # Two Engines
 
 ## A Flip-Book and a Slow-Motion Camera

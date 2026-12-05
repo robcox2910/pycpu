@@ -1,3 +1,8 @@
+---
+title: "Guided Walks: the audio guide"
+description: "Short tours in the Cockpit that show one idea at a time on the real machine and end with a small task."
+---
+
 # Guided Walks
 
 ## A Museum Audio Guide

@@ -1,3 +1,8 @@
+---
+title: "Logic Gates from NAND"
+description: "How NOT, AND, OR and XOR gates are each built from nothing but NAND gates wired together."
+---
+
 # Logic Gates from NAND
 
 ## One Lamp, Many Questions

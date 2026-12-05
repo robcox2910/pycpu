@@ -1,3 +1,8 @@
+---
+title: "What Is a CPU? The cook and the recipe cards"
+description: "What a processor does: it follows numbered instructions one after another, using the ALU, registers and RAM."
+---
+
 # What Is a CPU?
 
 ## A Cook and a Stack of Recipe Cards

@@ -1,3 +1,8 @@
+---
+title: "The Clock: everyone moves on the beat"
+description: "Why a computer has a clock, and how its beat makes every part of the circuit change at the same moment."
+---
+
 # The Clock
 
 ## The Drummer in the Rowing Boat
