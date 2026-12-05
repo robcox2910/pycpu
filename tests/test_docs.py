@@ -9,6 +9,8 @@ import contextlib
 import importlib
 import inspect
 import io
+import itertools
+import posixpath
 import re
 import subprocess
 import sys
@@ -25,14 +27,14 @@ DOCS = ROOT / "docs"
 CONCEPT_PAGES = sorted((DOCS / "concepts").glob("*.md"))
 REQUIRED_SECTIONS = ["## Try It", "## How It Works", "## Why Does This Matter?", "## What's Next"]
 OUTPUT_MARKER = "# Output:"
+FIRST_RUNG = "concepts/bits-and-binary.md"
+LAST_RUNG = "you-built-a-computer.md"
 
-# Each page, mapped to words it must contain. Later tasks add a line per page.
+# Each page, mapped to words it must contain, in the same order as the menu in mkdocs.yml.
 KEY_IDEAS: dict[str, list[str]] = {
     "index.md": ["nand", "pebble", "cockpit"],
-    "property-testing.md": ["property", "shrinking", "lockstep", "hypothesis"],
+    "tutorial.md": ["fetch", "decode", "assembler", "halt"],
     "from-scratch.md": ["petzold", "nand", "faking", "pebble"],
-    "build-it-yourself.md": ["model kit", "nand", "ripple", "cockpit"],
-    "you-built-a-computer.md": ["nand", "layer", "same program", "gates"],
     "concepts/bits-and-binary.md": ["bit", "binary", "hex"],
     "concepts/switches-and-nand.md": ["nand", "wire", "gate", "truth table"],
     "concepts/simulating-a-circuit.md": ["event", "settle", "oscillat", "netlist", "step"],
@@ -69,6 +71,7 @@ KEY_IDEAS: dict[str, list[str]] = {
         "source map",
         "needs more stack room",
     ],
+    "build-it-yourself.md": ["model kit", "nand", "ripple", "cockpit"],
     "concepts/the-cockpit.md": [
         "cockpit",
         "register",
@@ -79,11 +82,14 @@ KEY_IDEAS: dict[str, list[str]] = {
     ],
     "concepts/stepping-a-pebble-line.md": ["line", "step over", "step into"],
     "concepts/watching-it-run.md": ["live", "event", "pause"],
-    "concepts/a-tour-of-the-cockpit.md": ["tour", "pebble line", "gate"],
     "concepts/the-magnifying-glass.md": ["depth", "magnifying glass", "step"],
     "concepts/what-just-happened.md": ["sentence", "what just happened", "real values"],
     "concepts/guided-walks.md": ["walk", "now you try", "replay"],
     "concepts/the-code-behind-a-part.md": ["built_by", "inspect", "drift", "live"],
+    "concepts/a-tour-of-the-cockpit.md": ["tour", "pebble line", "gate"],
+    "you-built-a-computer.md": ["nand", "layer", "same program", "gates"],
+    "property-testing.md": ["property", "shrinking", "lockstep", "hypothesis"],
+    "reference/instruction-set.md": ["opcode", "mnemonic", "flag"],
 }
 
 
@@ -141,13 +147,48 @@ def check_whats_next(text: str, name: str) -> None:
     assert re.search(r"\]\([^)]*\.md\)", text[start:]), f"{name}'s What's Next links to no page"
 
 
-def _last_nav_page() -> str:
-    """Return the last concept page in mkdocs.yml, the one with nowhere further to climb.
-
-    The Reference section sits after the climb, and is not a step on it.
-    """
+def _nav_pages() -> list[str]:
+    """List every page in mkdocs.yml, in menu order."""
     nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
-    return re.findall(r":\s*(concepts/\S+\.md)\s*$", nav, flags=re.MULTILINE)[-1]
+    return re.findall(r":\s*(\S+\.md)\s*$", nav, flags=re.MULTILINE)
+
+
+def _climb() -> list[str]:
+    """List the pages of the climb, in menu order, from the first rung to the last.
+
+    The climb is the chain of pages joined by `## What's Next`. The home page, the
+    tutorial and the Why page come before it; Property Testing and the Reference come
+    after it, and are not steps on it.
+    """
+    pages = _nav_pages()
+    return pages[pages.index(FIRST_RUNG) : pages.index(LAST_RUNG) + 1]
+
+
+def _resolve_link(link: str, page: str) -> str:
+    """Turn a link written on `page` into a path inside docs/, dropping any `#anchor`."""
+    target = link.split("#", 1)[0]
+    return posixpath.normpath(posixpath.join(posixpath.dirname(page), target))
+
+
+def _section(text: str, heading: str) -> str:
+    """Return the text between `heading` and the next `##` heading."""
+    rest = text[text.index(heading) + len(heading) :]
+    match = re.search(r"^## ", rest, flags=re.MULTILINE)
+    return rest[: match.start()] if match else rest
+
+
+def _page_links(text: str, page: str) -> list[str]:
+    """List every page `text` links to, as paths inside docs/, in the order they appear."""
+    return [
+        _resolve_link(link, page) for link in re.findall(r"\]\(([^)]+?\.md(?:#[^)]*)?)\)", text)
+    ]
+
+
+def check_next_link(text: str, page: str, expected: str) -> None:
+    """Fail unless the first page that `## What's Next` links to is `expected`."""
+    links = _page_links(_section(text, "## What's Next"), page)
+    assert links, f"{page}'s What's Next links to no page"
+    assert links[0] == expected, f"{page}'s What's Next leads to {links[0]}, not {expected}"
 
 
 def _run_block(block: str, expected: list[str], name: str) -> None:
@@ -304,12 +345,66 @@ def test_every_concept_page_has_every_required_section(page: Path) -> None:
     check_sections(page.read_text(encoding="utf-8"), _page_id(page))
 
 
-@pytest.mark.parametrize("page", CONCEPT_PAGES, ids=_page_id)
-def test_every_whats_next_links_to_the_next_page(page: Path) -> None:
-    """Every concept page except the last in the nav points on to another page."""
-    if page.relative_to(DOCS).as_posix() == _last_nav_page():
-        pytest.skip("the last page has nowhere further to climb")
-    check_whats_next(page.read_text(encoding="utf-8"), _page_id(page))
+NEXT = "concepts/negative-numbers.md"
+
+
+def test_a_whats_next_that_skips_or_goes_back_is_caught() -> None:
+    """The climb guard wants the first link to be the very next page, and reads it relative."""
+    page = "concepts/adding.md"
+    check_next_link("## What's Next\n\nRead [Negative](negative-numbers.md).\n", page, NEXT)
+    check_next_link(
+        "## What's Next\n\nRead [It](../you-built-a-computer.md#top).\n", page, LAST_RUNG
+    )
+    with pytest.raises(AssertionError, match=re.escape("leads to concepts/the-alu.md")):
+        check_next_link(
+            "## What's Next\n\n[ALU](the-alu.md), [N](negative-numbers.md)\n", page, NEXT
+        )
+    with pytest.raises(AssertionError, match="links to no page"):
+        check_next_link("## What's Next\n\nOn the next page we do RAM.\n", page, NEXT)
+
+
+@pytest.mark.parametrize(
+    ("page", "following"), list(itertools.pairwise(_climb())), ids=lambda v: str(v)
+)
+def test_every_whats_next_links_to_the_next_page(page: str, following: str) -> None:
+    """Each page on the climb sends the reader to the page after it in the menu, first."""
+    check_next_link((DOCS / page).read_text(encoding="utf-8"), page, following)
+
+
+def test_every_concept_page_is_on_the_climb() -> None:
+    """No concept page sits outside the What's Next chain, before or after it."""
+    climb = set(_climb())
+    for page in CONCEPT_PAGES:
+        assert page.relative_to(DOCS).as_posix() in climb, f"{_page_id(page)} is off the climb"
+
+
+def test_key_ideas_follow_the_menu() -> None:
+    """KEY_IDEAS names every page in mkdocs.yml, once each, in menu order."""
+    assert list(KEY_IDEAS) == _nav_pages()
+
+
+def test_where_to_start_is_the_start_of_the_menu() -> None:
+    """The home page's Where to Start links are the first pages of the menu, in order."""
+    text = (DOCS / "index.md").read_text(encoding="utf-8")
+    links = _page_links(_section(text, "## Where to Start"), "index.md")
+    pages = _nav_pages()
+    assert links[: links.index(FIRST_RUNG) + 1] == pages[1 : pages.index(FIRST_RUNG) + 1]
+
+
+def test_the_readme_lists_the_pages_in_menu_order() -> None:
+    """The README's Concepts table covers the climb and its Read the Docs follows the menu."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    pages = _nav_pages()
+    table = [
+        link.removeprefix("docs/") for link in _page_links(_section(readme, "## Concepts"), "")
+    ]
+    assert all(page in pages for page in table)
+    assert [pages.index(page) for page in table] == sorted(pages.index(page) for page in table)
+    assert set(_climb()) <= set(table)
+    read = [
+        link.removeprefix("docs/") for link in _page_links(_section(readme, "## Read the Docs"), "")
+    ]
+    assert read == pages[: len(read)]
 
 
 @pytest.mark.parametrize("page", _all_pages(), ids=_page_id)
@@ -391,12 +486,6 @@ def _build_rows() -> list[list[str]]:
     return rows
 
 
-def _nav_pages() -> list[str]:
-    """List every page in mkdocs.yml, in menu order."""
-    nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
-    return re.findall(r":\s*(\S+\.md)\s*$", nav, flags=re.MULTILINE)
-
-
 def _resolve(dotted: str) -> object:
     """Import the longest module prefix of `dotted`, then walk the rest as attributes."""
     parts = dotted.split(".")
@@ -434,19 +523,23 @@ def test_build_it_yourself_has_its_sections_and_a_runnable_pinned_try_it() -> No
 
 
 def test_you_built_a_computer_has_its_sections_and_a_runnable_try_it() -> None:
-    """The closing page has the four sections, follows Build It Yourself, and its Try It is run."""
+    """The closing page has the four sections, and its Try It is run."""
     text = (DOCS / "you-built-a-computer.md").read_text(encoding="utf-8")
     check_sections(text, "you-built-a-computer.md")
     check_whats_next(text, "you-built-a-computer.md")
     run_try_it(text, "you-built-a-computer.md")
-    pages = _nav_pages()
-    assert pages.index("you-built-a-computer.md") == pages.index("build-it-yourself.md") + 1
 
 
-def test_build_it_yourself_follows_from_scratch_in_the_nav() -> None:
-    """The page sits right after From Scratch in mkdocs.yml."""
+def test_build_it_yourself_comes_after_every_page_it_builds_on() -> None:
+    """The instruction sheet sits in the menu after the last page its rows link to.
+
+    Its own Try It builds adders and its rows name every part up to printing a number,
+    so a reader who meets it in menu order has already read every page it uses.
+    """
     pages = _nav_pages()
-    assert pages.index("build-it-yourself.md") == pages.index("from-scratch.md") + 1
+    rows = [re.search(r"\]\(([^)]+\.md)\)", cells[3]) for cells in _build_rows()]
+    last = max(pages.index(link[1]) for link in rows if link)
+    assert pages.index("build-it-yourself.md") > last
 
 
 def test_every_build_step_names_a_real_function_class_or_routine() -> None:

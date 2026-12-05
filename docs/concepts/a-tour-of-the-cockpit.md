@@ -238,13 +238,10 @@ in simulators, before a chip is ever made.
 
 ## What's Next
 
-The Cockpit's one Step button follows how closely you look. Read
-[The Magnifying Glass](the-magnifying-glass.md) for the four depths it can step.
-
 That is the whole climb, from one NAND gate to a Pebble program you can pause and look
-inside. Go back to [What Is a Computer, Really?](../index.md) to see the whole ladder
-again, or open the Cockpit yourself with `uv run pycpu` (or
-`uvx --from fromscratch-pycpu pycpu` with no clone). It opens on guided walks; the
+inside. The last page, [You Built a Computer](../you-built-a-computer.md), looks back down
+the tower and puts every layer in one table. Or open the Cockpit yourself with
+`uv run pycpu` (or `uvx --from fromscratch-pycpu pycpu` with no clone). It opens on guided walks; the
 `tour` example, the program that uses every piece of Pebble PyCPU can
 run ([The Cockpit](the-cockpit.md) shows its first lines), is loaded behind them, so you
 can follow any line of it down to a gate in just the same way.

@@ -129,7 +129,6 @@ Every idea gets its own page, with an everyday analogy:
 | Registers | [registers.md](docs/concepts/registers.md) | A row of sticky notes |
 | RAM | [ram.md](docs/concepts/ram.md) | A wall of lockers |
 | How big is our memory? | [how-big-is-our-memory.md](docs/concepts/how-big-is-our-memory.md) | Lockers and a stopwatch |
-| Instruction set (reference) | [instruction-set.md](docs/reference/instruction-set.md) | A lookup table, not a lesson |
 | What is a CPU? | [what-is-a-cpu.md](docs/concepts/what-is-a-cpu.md) | A cook and a stack of recipe cards |
 | Machine code | [machine-code.md](docs/concepts/machine-code.md) | A secret code card |
 | Assembly language | [assembly-language.md](docs/concepts/assembly-language.md) | A recipe, and a helper who translates it |
@@ -147,20 +146,25 @@ Every idea gets its own page, with an everyday analogy:
 | Multiply and divide | [multiply-and-divide.md](docs/concepts/multiply-and-divide.md) | Long multiplication on paper |
 | Printing a number | [printing-a-number.md](docs/concepts/printing-a-number.md) | A cash register with one slot per letter |
 | What happens when things go wrong | [what-happens-when-things-go-wrong.md](docs/concepts/what-happens-when-things-go-wrong.md) | The referee's whistle |
+| Build It Yourself | [build-it-yourself.md](docs/build-it-yourself.md) | A model kit with a picture on every bag |
 | The Cockpit | [the-cockpit.md](docs/concepts/the-cockpit.md) | An aeroplane cockpit: every dial in view, and a pilot who can freeze the flight |
 | Stepping a Pebble line | [stepping-a-pebble-line.md](docs/concepts/stepping-a-pebble-line.md) | Reading aloud with a bookmark |
 | Watching it run | [watching-it-run.md](docs/concepts/watching-it-run.md) | Live radio commentary of a match |
-| A tour of the Cockpit | [a-tour-of-the-cockpit.md](docs/concepts/a-tour-of-the-cockpit.md) | Following one letter through the post |
 | The magnifying glass | [the-magnifying-glass.md](docs/concepts/the-magnifying-glass.md) | A magnifying glass over a map |
 | What just happened | [what-just-happened.md](docs/concepts/what-just-happened.md) | A commentator who only says what really happened |
-| Build It Yourself | [build-it-yourself.md](docs/build-it-yourself.md) | A model kit with a picture on every bag |
-| The code behind a part | [the-code-behind-a-part.md](docs/concepts/the-code-behind-a-part.md) | A toy's instruction booklet, open at the right page |
 | Guided walks | [guided-walks.md](docs/concepts/guided-walks.md) | A museum audio guide |
+| The code behind a part | [the-code-behind-a-part.md](docs/concepts/the-code-behind-a-part.md) | A toy's instruction booklet, open at the right page |
+| A tour of the Cockpit | [a-tour-of-the-cockpit.md](docs/concepts/a-tour-of-the-cockpit.md) | Following one letter through the post |
+| You built a computer | [you-built-a-computer.md](docs/you-built-a-computer.md) | A tower made of one kind of brick |
+| Instruction set (reference) | [instruction-set.md](docs/reference/instruction-set.md) | A lookup table, not a lesson |
 
 ## Read the Docs
 
-Start with [`docs/index.md`](docs/index.md) ("What Is a Computer, Really?"), then
-[`docs/from-scratch.md`](docs/from-scratch.md) ("Why Build a Computer From Nothing?").
+Start with [`docs/index.md`](docs/index.md) ("What Is a Computer, Really?"), build a
+tiny CPU in [`docs/tutorial.md`](docs/tutorial.md) ("Build your own CPU in Python, step by
+step"), then read [`docs/from-scratch.md`](docs/from-scratch.md) ("Why Build a Computer
+From Nothing?"). After that, follow the site's menu, or the table above, from top to
+bottom: each page builds only on the ones before it.
 The docs are the heart of the project; the code exists to back them up.
 
 ## Developing Alongside a Sibling

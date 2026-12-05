@@ -34,15 +34,17 @@ By the end of the climb, you will be able to:
 1. Build a small one yourself first: the [step-by-step tutorial](tutorial.md) has you
    write a tiny 16-bit CPU, with registers, a fetch, decode and execute loop and a small
    assembler, in about 115 lines of plain Python.
-2. Then start the climb on the first rung: [Bits and Binary](concepts/bits-and-binary.md),
+2. Read [Why Build a Computer From Nothing?](from-scratch.md) for the promises this
+   project makes, how to read these pages, and how PyCPU fits with the rest of the series.
+3. Then start the climb on the first rung: [Bits and Binary](concepts/bits-and-binary.md),
    counting with only on and off.
-3. After that, read the pages in the order of the menu. Each one builds on the one before.
+4. After that, read the pages in the order of the menu. Each one builds only on the
+   pages before it, and each page's What's Next sends you to the next one.
 
-To see the promises this project makes, and how it fits with the rest of the series,
-read [Why Build a Computer From Nothing?](from-scratch.md). To build every part of
-PyCPU yourself, follow [Build It Yourself](build-it-yourself.md). When you have climbed
-it all, [You Built a Computer](you-built-a-computer.md) shows every layer of the tower in
-one table.
+Once every part has its own page, [Build It Yourself](build-it-yourself.md) lists them
+all in the order to write them, then the Cockpit pages show you how to watch what you
+built. At the very end, [You Built a Computer](you-built-a-computer.md) shows every layer
+of the tower in one table.
 
 ## Install
 
@@ -66,10 +68,11 @@ Or get the whole series at once with `pip install fromscratch-pystack`.
 
 ## Build It, Then Watch It
 
-You build it yourself, in code. [Build It Yourself](build-it-yourself.md) is the
-instruction sheet: the order to write the parts, from one NAND gate up to a computer that
-runs a Pebble program, with a picture to check each step. Once you have built something,
-you open the **Cockpit** to check it and watch it run.
+You build it yourself, in code. Each page of the climb builds one part, and
+[Build It Yourself](build-it-yourself.md), which comes after the last of those pages, is
+the instruction sheet that puts them in one list: the order to write the parts, from one
+NAND gate up to a computer that runs a Pebble program, with a test to check each step.
+Once you have built something, you open the **Cockpit** to check it and watch it run.
 
 ## The One Brick: NAND
 

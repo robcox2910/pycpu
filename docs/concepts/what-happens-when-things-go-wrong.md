@@ -220,5 +220,8 @@ translator writes.
 ## What's Next
 
 You have now seen a whole Pebble program travel down to NAND gates and, when it goes
-wrong, back up to the right line. The finale is to do all of this with buttons and
-watch the whole running computer, on [The Cockpit](the-cockpit.md).
+wrong, back up to the right line. That is every part of the computer. Before you watch
+it run, [Build It Yourself](../build-it-yourself.md) lays every part out in one list, in
+the order to write it, with the test that proves each one works. After that, the finale
+is to do all of this with buttons and watch the whole running computer, on
+[The Cockpit](the-cockpit.md).
