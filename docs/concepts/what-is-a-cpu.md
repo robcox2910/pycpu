@@ -138,9 +138,13 @@ the cards and the very same machine plays music, draws a game or checks your
 spelling, without changing a single gate. That is why one phone can be a camera,
 a map and a calculator.
 
-It is also real. Your laptop's processor does the same two-beat cycle,
-billions of times a second. It has more registers, longer words and many tricks to
-go faster, but under all the tricks it is still a cook with a finger on a card.
+It is also real. Your laptop's processor follows the same fetch-and-obey loop. It has
+more registers, longer words and many tricks to go faster. Its clock beats billions of
+times a second, and it works on several cards at once: while one card is being obeyed,
+the next ones are already being read, like a kitchen with a team of cooks passing the
+cards along a line. That trick is called a *pipeline*. But the dinner still comes out
+as if one cook had obeyed the cards one at a time, in order, so the cook with a finger
+on a card is still the right picture.
 
 ## What's Next
 

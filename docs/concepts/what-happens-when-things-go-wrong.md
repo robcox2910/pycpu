@@ -193,8 +193,10 @@ home".
 Pebble's own VM seems to have no limit on recursion. We ran the same endless recursion on it
 and stopped it after a long wait, with no error at all. On PyCPU the stack is a
 fixed amount of RAM, so the whistle blows almost at once, after about 24 thousand steps
-(a test pins the exact number). A real computer is the same: memory is finite, so endless recursion always
-ends in an overflow, never in an endless run.
+(a test pins the exact number). A real computer is usually the same: memory is finite,
+so endless recursion usually ends in an overflow. (Some compilers can turn a function
+that calls itself as its very last step into a plain loop, and then it really can run
+for ever.)
 
 ## Why Does This Matter?
 

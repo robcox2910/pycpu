@@ -21,7 +21,7 @@ up, with the page that taught it and how many NAND gates it costs.
 | ALU | The calculator part: add, subtract and compare 16-bit numbers | 896 | [The ALU](concepts/the-alu.md) |
 | Memory | A latch remembers one bit, a flip-flop remembers it on the clock's tick | 4 and 9 | [Remembering](concepts/remembering.md) and [The Clock](concepts/the-clock.md) |
 | RAM | 4,096 words of 16 bits, every bit real gates | 607,454 | [How Big Is Our Memory?](concepts/how-big-is-our-memory.md) |
-| CPU | Fetches, decodes and runs instructions (with a small memory, the whole machine has 15,525 gates at 6 address bits) | 6,029 | [Fetch, Decode, Execute](concepts/fetch-decode-execute.md) |
+| CPU | Fetches, decodes and runs instructions (with the full 4,096-word RAM, the whole machine has 613,477 gates) | 6,023 | [Fetch, Decode, Execute](concepts/fetch-decode-execute.md) |
 | Assembler | Turns readable instructions into the numbers the CPU understands | 0 (it is a program) | [Assembly Language](concepts/assembly-language.md) |
 | Pebble | A friendly language, translated into those instructions | 0 (it is a program) | [From Pebble to Machine Code](concepts/from-pebble-to-machine-code.md) |
 | Cockpit | A screen where you watch it all run, down to one gate | 0 (it only looks) | [The Cockpit](concepts/the-cockpit.md) |
@@ -116,7 +116,7 @@ now that you know what every part is.
 
 And the computer you built has moved in with the rest of the series.
 [PyStack](https://robcox2910.github.io/pystack/), the project that joins everything
-together, has PyCPU inside it (PyStack v0.6.0). In PyStack, `import "cpu"` gives a
+together, has PyCPU inside it (since PyStack v0.6.0). In PyStack, `import "cpu"` gives a
 Pebble program two functions: `cpu_run(source)` runs a Pebble program on PyCPU and
 returns what it printed, and `cpu_steps(source)` tells you how many machine
 instructions it took. The PyStack shell's `cockpit` command opens the Cockpit. Try it:
