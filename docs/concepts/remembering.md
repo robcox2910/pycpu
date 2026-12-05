@@ -1,3 +1,8 @@
+---
+title: "Remembering: gates in a loop"
+description: "How gates wired in a loop can hold on to a bit, making a latch, the first kind of memory."
+---
+
 # Remembering
 
 ## Two Friends Who Keep Repeating

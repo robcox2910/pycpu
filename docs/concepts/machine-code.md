@@ -1,3 +1,8 @@
+---
+title: "Machine Code: the secret number code"
+description: "How each instruction PyCPU obeys is written as a number, with fields that say what to do and which registers to use."
+---
+
 # Machine Code
 
 ## A Secret Code Card

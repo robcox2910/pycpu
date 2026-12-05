@@ -1,3 +1,8 @@
+---
+title: "Bits and Binary: counting with on and off"
+description: "What a bit is, and how a row of on-and-off switches counts in binary, the number system every computer uses."
+---
+
 # Bits and Binary
 
 ## The Light Switch

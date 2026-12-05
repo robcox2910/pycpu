@@ -1,3 +1,8 @@
+---
+title: "Multiply and Divide: long multiplication in assembly"
+description: "How multiplying and dividing are small routines written in assembly, because the CPU itself can only add, shift and compare."
+---
+
 # Multiply and Divide
 
 ## Long Multiplication on Paper
@@ -104,7 +109,7 @@ answers in `r2`). The routines never touch `r0` (always 0) or `r7` (the frame po
 the [translator](from-pebble-to-machine-code.md) uses to find a program's variables, from
 [Variables in Memory](variables-in-memory.md)), but they use `r1` to `r6` freely.
 
-### Multiplying: shift and add
+### Multiplying: Shift and Add
 
 Take 6 times 7. In binary, 7 is `111` and 6 is `110`. Look at the bottom number's bits
 from the right. Each `1` means "add a row"; each row is the top number, shifted one place
@@ -130,7 +135,7 @@ in 127 steps in the Try It. Bits shifted off the left end of `r1` are simply los
 exactly the "wrap around" above, and it is why the answer is right *modulo 65536* (the
 answer you get after throwing away everything from 65536 upwards).
 
-### Dividing: does it fit?
+### Dividing: Does It Fit?
 
 Long division in binary brings the top number's bits down one at a time into a
 "leftover", and after each one asks one question: does the divisor fit into the leftover?
@@ -154,7 +159,7 @@ looks at that lamp, tells us whether it was 0 or 1. Then `cmp r4, r2` asks "does
 and a second `br ltu` skips the subtraction when the leftover is smaller. In the first
 round above you can see the shape: `r4` is the leftover, `r5` the answer bits.
 
-### Negative numbers: rounding down
+### Negative Numbers: Rounding Down
 
 The routine does the sum on the *sizes* of the numbers first, then fixes the signs, so
 the loop never has to think about minus signs. The signs need a decision, because

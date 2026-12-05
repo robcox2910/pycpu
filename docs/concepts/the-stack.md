@@ -1,3 +1,8 @@
+---
+title: "The Stack: a pile of plates"
+description: "How a stack keeps values in memory, where you only ever put on or take off the top one."
+---
+
 # The Stack
 
 ## A Pile of Plates

@@ -1,3 +1,8 @@
+---
+title: "The Code Behind a Part"
+description: "How each part view in the Cockpit shows the code that built it, so the gates you see are tied to the code you wrote."
+---
+
 # The Code Behind a Part
 
 ## A Toy and Its Instruction Booklet
@@ -131,3 +136,7 @@ Python you can read.
 Zoom to a part in the Cockpit and read its code beside its wires. For the story of how
 a circuit gets watched while it runs, continue with
 [The Magnifying Glass](the-magnifying-glass.md).
+
+That is the last concept page. To look back over the whole climb, return to the
+[home page](../index.md), or see every layer in one table on
+[You Built a Computer](../you-built-a-computer.md).

@@ -1,3 +1,8 @@
+---
+title: "How a Function Call Really Works"
+description: "How a Pebble function call builds a frame on the stack for its arguments and variables, and returns its answer."
+---
+
 # How a Function Call Really Works
 
 ## Leaving Your Desk to Help a Friend

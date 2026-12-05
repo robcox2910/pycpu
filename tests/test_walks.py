@@ -224,7 +224,8 @@ class TestGoingToEveryStep:
         """`see_also` is the page's own title and its URL on the public docs site."""
         walk = _walk(name)
         cockpit.go_to_walk(name, len(walk.steps))
-        heading = (CONCEPTS / f"{walk.see_also}.md").read_text(encoding="utf-8").splitlines()[0]
+        text = (CONCEPTS / f"{walk.see_also}.md").read_text(encoding="utf-8")
+        heading = next(line for line in text.splitlines() if line.startswith("# "))
         assert _walk_picture(cockpit)["see_also"] == {
             "title": heading.removeprefix("# "),
             "url": f"{DOCS_URL}/{walk.see_also}/",

@@ -1,3 +1,8 @@
+---
+title: "Variables in Memory: the hotel pigeonholes"
+description: "How each Pebble variable gets its own place in memory, found by counting from a fixed point."
+---
+
 # Variables in Memory
 
 ## Pigeonholes Behind the Counter
@@ -202,7 +207,7 @@ The number after `r7` has to fit inside the instruction. `load` and `store` keep
 `[r7-1]` down to `[r7-32]`. A 33rd variable gets a friendly "more than 32 variables in
 one function" error from the translator.
 
-### Is there room?
+### Is There Room?
 
 Before it pushes anything, the prologue checks that the frame will fit. It adds up the
 words the code could need: 1 for the old `r7`, 1 per variable, the deepest Pebble's stack

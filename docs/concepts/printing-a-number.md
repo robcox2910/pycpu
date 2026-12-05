@@ -1,3 +1,8 @@
+---
+title: "Printing a Number: one digit at a time"
+description: "How a routine turns a number into its digits and prints them one character at a time."
+---
+
 # Printing a Number
 
 ## A Cash Register With One Slot Per Letter
@@ -88,7 +93,7 @@ Both routines live in `src/pycpu/translator/runtime.py`, next to `__mul` and
 `__divmod`, and follow the same rules: input in `r1`, `call` it, and `r0` and `r7` come
 back untouched. Both finish by printing a newline, so each call prints a whole line.
 
-### The digits come out backwards
+### The Digits Come Out Backwards
 
 How do you get the digits of 305? Divide by ten. `305 // 10` is 30 with a **remainder**
 (what is left over, from [Multiply and Divide](multiply-and-divide.md)) of 5. That
@@ -115,7 +120,7 @@ pushed. To know when to stop popping, `__print_int` first pushes a **sentinel**,
 marker that can never be a character: the number 0, which is no printable character. The
 popping loop prints until it pops the 0.
 
-### Printing text
+### Printing Text
 
 `__print_text` is simpler. A piece of text in memory is a row of character codes, one per
 word, ending with a 0 (that is what `.string` writes, from
@@ -123,7 +128,7 @@ word, ending with a 0 (that is what `.string` writes, from
 routine `load`s a word, stops if it is 0, `store`s it to the output port, steps `r1` along
 by one, and repeats.
 
-### The minus sign
+### The Minus Sign
 
 A negative number gets a `-` posted first, and then its digits are those of the number
 without its sign. The cheap way would be to negate the number and carry on, but

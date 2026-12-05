@@ -1,3 +1,8 @@
+---
+title: "Pausing and Rewinding: slow-motion replay"
+description: "How a running program can pause, carry the whole machine over to the gates, step one gate at a time and rewind."
+---
+
 # Pausing and Rewinding
 
 ## Pause, Replay, Back to Live

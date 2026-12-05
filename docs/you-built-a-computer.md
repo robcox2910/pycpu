@@ -1,3 +1,8 @@
+---
+title: "You Built a Computer: the whole tower"
+description: "Every layer of the computer you built, from the NAND gate up to Pebble programs, in one table."
+---
+
 # You Built a Computer
 
 ## A Tower of Building Blocks

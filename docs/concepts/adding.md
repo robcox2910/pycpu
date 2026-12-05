@@ -1,3 +1,8 @@
+---
+title: "Adding: carrying the one in binary"
+description: "How gates add two binary numbers column by column, carrying the one, just like adding on paper."
+---
+
 # Adding
 
 ## Column Addition and Carrying the One

@@ -1,3 +1,8 @@
+---
+title: "Build It Yourself: the instruction sheet"
+description: "The order to write PyCPU's parts yourself, from one NAND gate up to a computer that runs a Pebble program, with a picture to check each step."
+---
+
 # Build It Yourself
 
 ## A Model Kit With a Picture on Every Bag

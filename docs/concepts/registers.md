@@ -1,3 +1,8 @@
+---
+title: "Registers: a row of sticky notes"
+description: "How a register stores a 16-bit number in latches and only changes it on the clock's beat."
+---
+
 # Registers
 
 ## A Row of Sticky Notes

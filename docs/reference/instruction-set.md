@@ -1,3 +1,8 @@
+---
+title: "Instruction Set reference"
+description: "Every instruction PyCPU understands, in one place, for checking a detail."
+---
+
 # Instruction Set
 
 This is the lookup page: every instruction PyCPU understands, in one place. It
@@ -6,7 +11,7 @@ at [What Is a CPU?](../concepts/what-is-a-cpu.md) and
 [Machine Code](../concepts/machine-code.md). The codebook itself is
 `src/pycpu/isa.py`, and the fast engine in `src/pycpu/fast.py` follows it exactly.
 
-## The machine
+## The Machine
 
 - **Registers:** `r0` to `r7`, 16 bits each, all of them general purpose. Also `pc`
   (the program counter, 16 bits), `sp` (the stack pointer, 16 bits) and four flags:
@@ -38,7 +43,7 @@ One instruction is one 16-bit word. The opcode is bits 15 to 12.
 Unused bits are written as 0 and ignored when read, so every 16-bit word is a
 valid instruction.
 
-## The instructions
+## The Instructions
 
 The last column is a worked example: the instruction written out, then its word.
 "Flags" says whether the instruction sets the four flags or leaves them alone.
@@ -67,7 +72,7 @@ address. For `br` the assembler works out `off9` itself (the target minus the ad
 after the `br`), so `br ne, 0` placed at address 0 jumps back to address 0, an offset of
 -1. The rules are on [Assembly Language](../concepts/assembly-language.md).
 
-## The ALU operations (`fn`)
+## The ALU Operations (`fn`)
 
 `ALU` instructions pick one of eight operations with the `fn` field. The mnemonic
 is the name used when writing the instruction.
@@ -105,7 +110,7 @@ logic operations and `mov`. `overflow` is only ever 1 for `add` and `sub`.
 After `cmp a, b`: `EQ`, `NE`, `LT`, `GE`, `LE` and `GT` compare `a` with `b` as signed
 numbers; `LTU` and `GEU` compare them as unsigned numbers.
 
-## The memory map
+## The Memory Map
 
 - Addresses `0` up to the size of memory minus one are RAM.
 - `OUTPUT_PORT = 0xFFFF` is a write-only character port, like a screen. A `STORE` to

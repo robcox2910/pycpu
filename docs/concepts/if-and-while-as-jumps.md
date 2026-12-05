@@ -1,3 +1,8 @@
+---
+title: "If and While as Jumps: choose your own adventure"
+description: "How Pebble's if and while become compare-and-jump instructions in machine code."
+---
+
 # If and While as Jumps
 
 ## A Choose-Your-Own-Adventure Book

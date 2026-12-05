@@ -52,7 +52,8 @@ class TestEveryPart:
         for stem in {*PART_PAGES.values(), *(walk.see_also for walk in load_walks())}:
             assert (CONCEPTS / f"{stem}.md").is_file(), stem
             assert stem in PAGE_TITLES
-            heading = (CONCEPTS / f"{stem}.md").read_text(encoding="utf-8").splitlines()[0]
+            text = (CONCEPTS / f"{stem}.md").read_text(encoding="utf-8")
+            heading = next(line for line in text.splitlines() if line.startswith("# "))
             assert heading == f"# {PAGE_TITLES[stem]}"
 
     @pytest.mark.parametrize("path", EVERY_PART)

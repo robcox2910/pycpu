@@ -1,3 +1,8 @@
+---
+title: "Watching It Run: live updates"
+description: "How the Cockpit plays a program on its own and shows it live in your browser, without asking over and over."
+---
+
 # Watching It Run
 
 ## Live Radio Commentary of a Match
@@ -89,7 +94,7 @@ the instruction texts are not the line you wrote; see
 
 ## How It Works
 
-### Slices, not one long run
+### Slices, Not One Long Run
 
 The code is in `src/pycpu/cockpit/app.py` (the routes and the play loop) and
 `src/pycpu/cockpit/session.py` (the rules: `start_playing`, `play_tick`,
@@ -131,7 +136,7 @@ use exact fractions, Python's `Fraction`, because a computer's 0.1 is not quite 
 tenth.) At the fastest speed, 100,000 a second, a tick runs 10,000 instructions, the
 same as one press of **Run**.
 
-### Fast engine while playing, gates at the end
+### Fast Engine While Playing, Gates at the End
 
 Every slice runs on the **fast engine** (from [Two Engines](two-engines.md)), because
 the gate engine is far too slow to watch a program go by. Play goes through `resume`
@@ -140,7 +145,7 @@ and `pause` from [Pausing and Rewinding](pausing-and-rewinding.md), never around
 only when play stops, whether by Pause, by a load, or by the program reaching its
 `halt`.
 
-### One loop, one thread
+### One Loop, One Thread
 
 The play loop is a **task** on the same event loop as the web routes (PyNet's
 `spawn`), not a separate thread. A task only lets others run when it reaches an
@@ -149,7 +154,7 @@ through a slice, and the computer is only ever touched by one thing at a time. P
 cancels the sleeping loop, so pressing Pause and then Play straight away can never
 leave two loops both moving the machine.
 
-### Buttons pressed while playing
+### Buttons Pressed While Playing
 
 While play is on, the only buttons that may move the machine are **Pause** and
 **loading a program**. A step, rewind, run, line step or a second Play gets the answer
@@ -157,7 +162,7 @@ While play is on, the only buttons that may move the machine are **Pause** and
 the machine is left alone. Loading a program stops play first, then loads, so the old
 program can never carry on running inside the new one.
 
-### Every move is news
+### Every Move Is News
 
 Not only play talks on the radio. Every route that moves the machine (a step, rewind,
 run, load, play or pause) answers with the picture *and* publishes exactly the same
@@ -165,7 +170,7 @@ picture as a `machine` event. So two tabs open on the same Cockpit both see ever
 change, whichever tab pressed the button. A tab that closes simply stops listening: the
 hub forgets it, and play carries on to its end or to Pause for everyone else.
 
-### Why looking inside waits for Pause
+### Why Looking Inside Waits for Pause
 
 While playing, the **gate engine is not running at all**: the fast engine is doing the
 work. The wires in the gate engine still hold the values from the last time it was

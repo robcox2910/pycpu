@@ -1,6 +1,9 @@
-# What Is a Computer, Really?
+---
+title: "Build your own computer from NAND gates in Python"
+description: "How a computer really works, built in Python from a single NAND gate: binary, logic gates, adders, memory, a CPU, an assembler and Pebble programs, explained simply."
+---
 
-## A Giant Machine Made of Tiny Switches
+# PyCPU: What Is a Computer, Really?
 
 Imagine you want to build a castle out of Lego. You do not need a special brick for
 the towers, another for the gate and another for the drawbridge. You just need lots
@@ -16,6 +19,52 @@ follows a list of instructions.
 
 PyCPU builds a computer this way, from the very bottom, using Python to pretend to be
 the electricity. We use only **one** kind of brick, and it is a very small one.
+
+## What You'll Learn
+
+By the end of the climb, you will be able to:
+
+- Explain what a bit is, and count in binary (counting with only on and off).
+- Say how a handful of NAND gates can add two numbers.
+- See how a loop of gates can *remember* something.
+- Follow a program from a line of Pebble down to the individual gates that run it.
+
+## Where to Start
+
+1. Build a small one yourself first: the [step-by-step tutorial](tutorial.md) has you
+   write a tiny 16-bit CPU, with registers, a fetch, decode and execute loop and a small
+   assembler, in about 115 lines of plain Python.
+2. Then start the climb on the first rung: [Bits and Binary](concepts/bits-and-binary.md),
+   counting with only on and off.
+3. After that, read the pages in the order of the menu. Each one builds on the one before.
+
+To see the promises this project makes, and how it fits with the rest of the series,
+read [Why Build a Computer From Nothing?](from-scratch.md). To build every part of
+PyCPU yourself, follow [Build It Yourself](build-it-yourself.md). When you have climbed
+it all, [You Built a Computer](you-built-a-computer.md) shows every layer of the tower in
+one table.
+
+## Install
+
+You need Python 3.14 or newer. Install PyCPU from PyPI, the shop where Python projects
+are shared, with pip, Python's tool for installing packages, by typing this into a
+terminal:
+
+```bash
+pip install fromscratch-pycpu
+```
+
+Then type `pycpu` to open the Cockpit. It prints an address, `http://127.0.0.1:8765`,
+that you open in your web browser. Press Ctrl+C in the terminal to close it again.
+
+If you would rather work on a copy of the code, the project uses a tool called
+[uv](https://docs.astral.sh/uv/getting-started/installation/) to run it. With uv
+installed, `uv run pycpu` inside the project folder does the same job, and
+`uvx --from fromscratch-pycpu pycpu` opens the Cockpit without a copy at all.
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+
+## Build It, Then Watch It
 
 You build it yourself, in code. [Build It Yourself](build-it-yourself.md) is the
 instruction sheet: the order to write the parts, from one NAND gate up to a computer that
@@ -137,15 +186,6 @@ The last climb is done: PyCPU lives inside
 [**PyStack**](https://robcox2910.github.io/pystack/), the series' project that joins all
 the others together. There, `import "cpu"` lets a Pebble program run on PyCPU.
 
-## By the End of the Climb
-
-By the end of the climb, you will be able to:
-
-- explain what a bit is, and count in binary (counting with only on and off)
-- say how a handful of NAND gates can add two numbers
-- see how a loop of gates can *remember* something
-- follow a program from a line of Pebble down to the individual gates that run it
-
 ## Check and Watch: The Cockpit
 
 Once you have built a part, a screen called the **Cockpit** lets you check it and watch it
@@ -161,36 +201,4 @@ That screen is built. `uv run pycpu` opens it on guided walks, and
 [A Tour of the Cockpit](concepts/a-tour-of-the-cockpit.md) shows the whole journey, from
 one Pebble line to one gate. The climb has reached the top.
 
-## Get It Running
-
-You need Python 3.14 or newer. Install PyCPU from PyPI, the shop where Python projects
-are shared, by typing this into a terminal:
-
-```bash
-pip install fromscratch-pycpu
-```
-
-Then type `pycpu` to open the Cockpit. It prints an address, `http://127.0.0.1:8765`,
-that you open in your web browser. Press Ctrl+C in the terminal to close it again.
-
-If you would rather work on a copy of the code, the project uses a tool called
-[uv](https://docs.astral.sh/uv/getting-started/installation/) to run it. With uv
-installed, `uv run pycpu` inside the project folder does the same job, and
-`uvx --from fromscratch-pycpu pycpu` opens the Cockpit without a copy at all.
-
-## Start Here
-
-The climb starts on the first rung: [Bits and Binary](concepts/bits-and-binary.md),
-counting with only on and off. Read the pages in the order of the menu, and each one
-builds on the one before.
-
-To see the promises this project makes, and how it fits with the rest of the series,
-read [Why Build a Computer From Nothing?](from-scratch.md).
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny 16-bit CPU, with
-registers, a fetch, decode and execute loop and a small assembler, in about
-115 lines of plain Python.
-
-When you have climbed it all, [You Built a Computer](you-built-a-computer.md) shows every
-layer of the tower in one table.
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

@@ -1,3 +1,8 @@
+---
+title: "The Magnifying Glass: how far one step goes"
+description: "How the Cockpit's magnifying glass sets how much one Step moves: a Pebble line, an instruction, a CPU part or a gate."
+---
+
 # The Magnifying Glass
 
 ## A Magnifying Glass Over a Map

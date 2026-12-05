@@ -1,3 +1,8 @@
+---
+title: "Calling and Returning: bookmarks on a pile"
+description: "How the CPU jumps to a routine and finds its way back, keeping return addresses on the stack."
+---
+
 # Calling and Returning
 
 ## A Bookmark on the Pile

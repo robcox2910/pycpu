@@ -1,3 +1,8 @@
+---
+title: "Fetch, Decode, Execute: the beat of the CPU"
+description: "The loop every CPU runs: fetch the next instruction from memory, work out what it means, then do it."
+---
+
 # Fetch, Decode, Execute
 
 ## A Cook and a Drum

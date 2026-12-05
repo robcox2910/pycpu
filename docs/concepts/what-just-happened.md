@@ -1,3 +1,8 @@
+---
+title: "What Just Happened: the commentator"
+description: "How the Cockpit writes a sentence after every step saying what really happened, with the real names and values."
+---
+
 # What Just Happened
 
 ## A Commentator Who Only Says What Really Happened
