@@ -277,6 +277,11 @@ Nothing works out `2 - 1` in Python; the gates did that.
        the meter reads every wire with simulator.get
 ```
 
+In words: register `r1` feeds the ALU's input `a` and register `r2` feeds its
+input `b`, on 16 wires each. The ALU's 16-wire result goes to write-back, and
+its 4 flag wires go to the flags register. Each tap is just a name for one of
+these rows of wires.
+
 Every part the part button can name has taps, except the whole `cpu`, which is too big
 to have one set of inputs and outputs. Asking for a part with no taps answers 404.
 

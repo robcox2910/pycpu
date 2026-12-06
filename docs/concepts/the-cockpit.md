@@ -480,6 +480,16 @@ calls the session and answers.
  └───────────────┘                      └────────────────────────────────┘
 ```
 
+In words: your browser shows `page.html`, which `app.py` on your computer sends
+it. Each part of the page asks `app.py` for what it needs: the walks list and
+walk bar use `/api/walks` and `/api/walk`, the program pane uses `/api/machine`
+and `/api/listing`, the example list uses `/api/examples`, and the Step, Play,
+Pause and Rewind buttons and the Expert drawer send `POST` requests such as
+`/api/step` and `/api/play`. On your computer there is one paused `Computer`,
+with a fast engine and a gate engine of real NAND gates. After every move,
+`app.py` sends a "machine" event down `/api/events`, and the glass reads the
+gates' own wires through `/api/part` and `/api/view`.
+
 **`create_cockpit()`** builds a `Cockpit` session, which assembles `DEMO_PROGRAM`, a short countdown written in
 assembly at the top of `session.py`, builds a `Computer` with it and pauses it at once, so the machine
 sits in the gate engine before its first instruction. It takes `address_bits`, the
