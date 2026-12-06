@@ -141,6 +141,12 @@ Here it is as a picture. Read it from the bottom up.
   The Cockpit sits beside the ladder: use it to watch any rung.
 ```
 
+In words, from the bottom rung up: NAND, the one brick; gates (NOT, AND, OR,
+XOR); arithmetic (adders and the ALU); memory (latches, registers, RAM); the
+CPU; the assembler; and Pebble at the top. Every rung from NAND to the assembler
+is built and working, and the Pebble rung is built for part of Pebble. The
+Cockpit sits beside the ladder.
+
 Each layer is built only from the layer beneath it. Everything from NAND up to the
 CPU and the assembler exists and works, and Pebble programs now run on top of it: whole
 numbers, variables, `if`, `while`, `for` over a range, functions (even ones that call

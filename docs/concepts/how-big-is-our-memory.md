@@ -94,6 +94,12 @@ every word in the RAM is checked. If one is wrong, `measure` stops with an error
  └──────────────────────────────────────────┘
 ```
 
+In words: one word has 4 gates for its word line and write line, and each of its
+16 bits has 6 gates (a 4-gate D latch, plus 2 gates for "am I chosen and holding
+1?"), which is 96. That makes 100 gates for the word's own parts. Each of the 16
+output lines needs one more 3-gate OR, which is another 48, so one word really
+costs 148 gates.
+
 Those 148 gates hold only one number. Multiply by 4,096 words and add the small
 parts that are shared by everybody:
 
